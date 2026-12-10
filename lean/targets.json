@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-074453-15C6-popov-direct-urn-shift-identity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $m\\geq 1$ be a natural number. The $m$-Stirling numbers satisfy $T_m(0,k)=1$ when $k=0$ and $T_m(0,k)=0$ otherwise, $T_m(t+1,0)=0$, and\n$$T_m(t+1,k+1)=m\\left\\lfloor\\frac{k+1}{m}\\right\\rfloor T_m(t,k+1)+T_m(t,k).$$\nExtend to integer columns by setting $\\widehat T_m(t,z)=0$ for $z<0$ and $\\widehat T_m(t,z)=T_m(t,z)$ for $z\\geq 0$. The shift identity in Problem 9.1, for which the paper asks for a direct bijective proof in the urn model with capacity $m$, is that for all natural numbers $n,k$,\n$$\\widehat T_m(n+m,k)=\\sum_{j=0}^n\\binom{n}{j}m^{n-j}\\widehat T_m(j,k-m).$$",
+          "title": "Popov’s direct urn bijection for the m-Stirling shift identity",
+          "value": "The identity separates the m marbles forced into the first urn from the tail. A direct bijection explains the factor m^(n-j) as choices of first-urn slots."
+        },
+        "zh": {
+          "statement": "设自然数 $m\\geq 1$。$m$-Stirling 数满足 $T_m(0,0)=1$，$k>0$ 时 $T_m(0,k)=0$，且 $T_m(t+1,0)=0$ 和\n$$T_m(t+1,k+1)=m\\left\\lfloor\\frac{k+1}{m}\\right\\rfloor T_m(t,k+1)+T_m(t,k).$$\n把列指标扩展到整数，规定 $z<0$ 时 $\\widehat T_m(t,z)=0$，$z\\geq 0$ 时 $\\widehat T_m(t,z)=T_m(t,z)$。原文第 9.1 问要求在容量为 $m$ 的罐模型中，对下列移位恒等式给出直接双射证明。恒等式对所有自然数 $n,k$ 成立。\n$$\\widehat T_m(n+m,k)=\\sum_{j=0}^n\\binom{n}{j}m^{n-j}\\widehat T_m(j,k-m).$$",
+          "title": "Popov 的 m-Stirling 移位恒等式的直接 urn 双射",
+          "value": "该恒等式把首个 urn 中被迫放置的 m 个弹珠与尾部区分开来。直接双射将 m^(n-j) 解释为首 urn 槽位的选择数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Vencislav Popov"
+        ],
+        "locator": "arXiv:2608.12011v1, §9.3, Problem 9.1, p. 29; identity (7.2) and the urn model of Theorem 7.13.",
+        "path": "README.md",
+        "prior_credit": "Popov posed the direct-bijection problem in §9.3. The fixed TrureTuring revision 1161e97e2525bf5f234321685d4420c8c52f30a4 gives a chronological first-urn deletion and reinsertion equivalence and proves the resulting shift_7_2 identity for every m>0 and n,k≥0, including the negative-column convention.",
+        "revision": "623da699ef7269dd38abcc30e1eeb77b1405a84e",
+        "sha256": "24f1057df3da9c439ba22030b0492d7cdce54fd811e4850aa78dd80779c5df71"
+      },
+      "state": "preparing",
+      "target_digest": "9d5915ecc4dac011c585615d27445a40e9f375f5e78dcf5569eb4168fb80575e"
+    }
+  }
 }
