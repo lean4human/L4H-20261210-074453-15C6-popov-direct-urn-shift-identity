@@ -14,28 +14,28 @@
       "kind": "open-question",
       "reading": {
         "en": {
-          "statement": "Let $m\\geq 1$ be a natural number. The $m$-Stirling numbers satisfy $T_m(0,k)=1$ when $k=0$ and $T_m(0,k)=0$ otherwise, $T_m(t+1,0)=0$, and\n$$T_m(t+1,k+1)=m\\left\\lfloor\\frac{k+1}{m}\\right\\rfloor T_m(t,k+1)+T_m(t,k).$$\nExtend to integer columns by setting $\\widehat T_m(t,z)=0$ for $z<0$ and $\\widehat T_m(t,z)=T_m(t,z)$ for $z\\geq 0$. The shift identity in Problem 9.1, for which the paper asks for a direct bijective proof in the urn model with capacity $m$, is that for all natural numbers $n,k$,\n$$\\widehat T_m(n+m,k)=\\sum_{j=0}^n\\binom{n}{j}m^{n-j}\\widehat T_m(j,k-m).$$",
-          "title": "Popov’s direct urn bijection for the m-Stirling shift identity",
-          "value": "The identity separates the m marbles forced into the first urn from the tail. A direct bijection explains the factor m^(n-j) as choices of first-urn slots."
+          "statement": "In the $m$-compartment urn model, give a direct bijective proof of the following shift identity for the second-kind $m$-Stirling numbers $S_m(t,k)$.\n\n$$\nS_m(n+m,k)=\\sum_{j=0}^{n}\\binom{n}{j}m^{n-j}S_m(j,k-m).\n$$\n\nFor $k=m+r$ with $r\\ge 0$, exhibit chronological deletion and reinsertion as inverse maps. The first $m$ placements fill the first urn. On deletion, record the set $J$ of tail positions that avoid that urn, the first-urn compartment of each complementary tail position, and the residual arrangement on $J$ in its original order with exactly $r$ occupied compartments. On reinsertion, restore the first $m$ placements and interleave the residual and recorded first-urn placements in their original positions. Count these data by the size of $J$ to obtain the shift identity. For $k<m$, account for the empty set of source arrangements and the negative residual column.",
+          "title": "Popov’s Problem 9.1 on a direct urn bijection for the m-Stirling shift identity",
+          "value": "The first urn explains the shift by one full urn. Each later marble placed there contributes an independent choice among its compartments."
         },
         "zh": {
-          "statement": "设自然数 $m\\geq 1$。$m$-Stirling 数满足 $T_m(0,0)=1$，$k>0$ 时 $T_m(0,k)=0$，且 $T_m(t+1,0)=0$ 和\n$$T_m(t+1,k+1)=m\\left\\lfloor\\frac{k+1}{m}\\right\\rfloor T_m(t,k+1)+T_m(t,k).$$\n把列指标扩展到整数，规定 $z<0$ 时 $\\widehat T_m(t,z)=0$，$z\\geq 0$ 时 $\\widehat T_m(t,z)=T_m(t,z)$。原文第 9.1 问要求在容量为 $m$ 的罐模型中，对下列移位恒等式给出直接双射证明。恒等式对所有自然数 $n,k$ 成立。\n$$\\widehat T_m(n+m,k)=\\sum_{j=0}^n\\binom{n}{j}m^{n-j}\\widehat T_m(j,k-m).$$",
-          "title": "Popov 的 m-Stirling 移位恒等式的直接 urn 双射",
-          "value": "该恒等式把首个 urn 中被迫放置的 m 个弹珠与尾部区分开来。直接双射将 m^(n-j) 解释为首 urn 槽位的选择数。"
+          "statement": "在每盒有 $m$ 个格子的模型中，给出第二类 $m$-Stirling 数 $S_m(t,k)$ 的下列移位恒等式的直接双射证明。\n\n$$\nS_m(n+m,k)=\\sum_{j=0}^{n}\\binom{n}{j}m^{n-j}S_m(j,k-m).\n$$\n\n当 $k=m+r$ 且 $r\\ge 0$ 时，构造互为逆映射的按序删除与重插。最先放入的 $m$ 颗弹珠填满第一个盒子。删除第一盒时，记录余下位置中避开该盒的集合 $J$、其余各位置在第一盒中的格子，以及按原顺序在 $J$ 上形成的、恰占用 $r$ 个格子的剩余摆放。重插时，恢复最先放入的 $m$ 颗弹珠，并把剩余摆放与记录在第一盒中的摆放按原位置交错插回。按 $J$ 的大小分类计数，得到移位恒等式。当 $k<m$ 时，说明源摆放集合为何为空，以及剩余列指标为负时如何处理。",
+          "title": "Popov 第 9.1 问（第二类 m-Stirling 数移位恒等式的直接双射）",
+          "value": "第一个盒子被填满，因而列指标恰好减少一个盒子的容量。其后进入该盒的每颗弹珠都可独立选择其中的格子。"
         }
       },
       "source": {
         "authors": [
           "Vencislav Popov"
         ],
-        "locator": "arXiv:2608.12011v1, §9.3, Problem 9.1, p. 29; identity (7.2) and the urn model of Theorem 7.13.",
+        "locator": "Problem Nine dot One in Section Nine, subsection Three, printed page twenty-nine of arXiv:2608.12011v1. The preceding numerical theorem is on printed page twenty-two and the general urn model is on printed page twenty-six.",
         "path": "README.md",
-        "prior_credit": "Popov posed the direct-bijection problem in §9.3. The fixed TrureTuring revision 1161e97e2525bf5f234321685d4420c8c52f30a4 gives a chronological first-urn deletion and reinsertion equivalence and proves the resulting shift_7_2 identity for every m>0 and n,k≥0, including the negative-column convention.",
-        "revision": "623da699ef7269dd38abcc30e1eeb77b1405a84e",
-        "sha256": "24f1057df3da9c439ba22030b0492d7cdce54fd811e4850aa78dd80779c5df71"
+        "prior_credit": "Vencislav Popov proved the numerical shift identity by induction before posing the direct urn bijection problem. Trureturing supplied chronological deletion and reinsertion on the urn arrangements and obtained the identity by counting.",
+        "revision": "3bfbc325b4d7b2c6bbe3afb9c8e1a6fa7833ced8",
+        "sha256": "2624dd3795cbe7990a865145f1fab9903a1cdaff30f52145512521360e944934"
       },
       "state": "preparing",
-      "target_digest": "9d5915ecc4dac011c585615d27445a40e9f375f5e78dcf5569eb4168fb80575e"
+      "target_digest": "74ddcc4455924c9b0a9d1544e0410f4da4c3d95137b72776bc10fdf201087960"
     }
   }
 }
