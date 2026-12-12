@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty word is legal. The first placement is the fresh rank zero, and the first urn must fill before another urn can open.",
+      "clause": "legal-placements",
+      "conclusion": "The predicate describes the canonical representatives for arrangements modulo permuting urns and independently permuting the compartments in each urn.",
+      "definitions": "Ranks are assigned at first use, and used ranks form the initial interval whose size is the image cardinality. An urn is a block of ranks of the stated capacity.",
+      "dependencies": "The target uses the prefix indexed by the natural length, its finite image, natural division and the final index. Theorem Seven dot Thirteen supplies the urn interpretation.",
+      "hypotheses": "The next placement is the fresh rank or an earlier rank in a complete block. The chronological prefix determines the admissible ranks.",
+      "nonvacuity": "For each length the successive fresh ranks give a legal word. At capacity one the rules allow every previously occupied rank.",
+      "quantifiers": "Capacity is a positive natural number. The lengths and occupied counts range over the natural numbers in the word and fiber definitions.",
+      "scope_and_credit": "Popov supplies the urn rules and the equivalence under renaming. The first-use representation follows the convention of Theorem Five dot One and the fixed Trureturing normalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero column in a positive row is zero because the old-compartment multiplier is zero and the preceding column is negative.",
+      "clause": "initial-row-and-recurrence",
+      "conclusion": "At every positive row and positive column, the two terms are the previous-row same-column entry with its full-urn weight and the previous-row preceding-column entry.",
+      "definitions": "The initial value is the Kronecker delta in the column. The multiplier is capacity times the integer quotient of the column by capacity.",
+      "dependencies": "The recursion decreases the row and separates column zero from positive columns. The threshold definition supplies the coefficient from the paper.",
+      "hypotheses": "At a positive column the quotient counts complete urns. The recurrence can therefore use natural division with positive divisor.",
+      "nonvacuity": "The entry in row zero and column zero is one, representing the empty placement. The boundary branch is therefore sensitive to the distinction between row zero and later rows.",
+      "quantifiers": "The two arguments range over all natural row lengths and nonnegative columns at every positive capacity.",
+      "scope_and_credit": "These data are Definition Seven dot One and equation Seven dot One of Popov, with the equivalent zero-column branch written separately.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Column zero retains the ordinary initial value at row zero. A residual column of negative one gives zero even in that row.",
+      "clause": "negative-columns",
+      "conclusion": "The shifted column on the right can be negative because the target subtracts after coercing the column and capacity to integers.",
+      "definitions": "The signed array returns zero below column zero and otherwise evaluates the natural array at the corresponding natural column.",
+      "dependencies": "The signed wrapper uses the comparison on integers and natural conversion. The zero-column recurrence is consistent with this wrapper.",
+      "hypotheses": "The condition for the zero branch is strict negativity. Conversion to a natural column is confined to the other branch.",
+      "nonvacuity": "For any positive capacity, original column zero is a strictly negative residual column, so the zero branch is used in the stated problem.",
+      "quantifiers": "The extension accepts any integer column and a natural row length, including the empty row.",
+      "scope_and_credit": "The zero extension is stated in Popov’s Definition Seven dot One and used explicitly at the boundary of Theorem Seven dot Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty selection gives a length-zero residual word. When every tail position is selected the complement coloring has empty domain.",
+      "clause": "chronological-deletion",
+      "conclusion": "The forgetful map exposes all three data fields of the image of deletion. The image type requires the residual word to be legal and its occupied cardinality to equal the requested residual count.",
+      "definitions": "The payload consists of the set of tail indices with rank at least the capacity, a first-urn rank on every complementary index, and the residual word over the selected indices.",
+      "dependencies": "The order isomorphism enumerates selected indices increasingly and the subtraction removes the first block of ranks. The frozen equivalence identifies its forward map with this split.",
+      "hypotheses": "The first urn is fixed by first use and the first capacity-many placements are forced. The threshold test therefore identifies exactly the entries outside that urn.",
+      "nonvacuity": "With no tail there is a full first urn and empty residual data. With one tail position that position can enter the first urn or open the next urn.",
+      "quantifiers": "For every positive capacity and natural tail length and residual count, deletion acts on every legal word with the indicated source occupied count.",
+      "scope_and_credit": "The first urn is the fixed Trureturing construction. Popov suggests using a distinguished urn as a way to account for the factors in the sum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty tail reduces assembly to the identity rank prefix. An empty complement means every tail entry comes from the ranked residual word.",
+      "clause": "chronological-reinsertion",
+      "conclusion": "The underlying word produced by the inverse equivalence is precisely the assembled chronological placement, with the required source occupied count.",
+      "definitions": "The assembler fills the initial prefix in first-use order and chooses either a recorded rank or the residual rank shifted by the capacity at each tail index.",
+      "dependencies": "The inverse order isomorphism locates a selected position in the residual word. The split by index membership implements the interleaving from the manuscript.",
+      "hypotheses": "The selected indices carry a legal residual arrangement and the complementary indices carry valid ranks in the first urn.",
+      "nonvacuity": "A single tail position assigned to the first urn can realize every compartment color, each yielding the corresponding placement.",
+      "quantifiers": "Reinsertion applies to every allowed payload at each positive capacity and all tail lengths and residual occupied counts.",
+      "scope_and_credit": "Reinserting the forced prefix and interleaving the two placements follow the fixed Trureturing direct construction in Popov’s urn model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The residual count can be zero. When the source occupied count exceeds the total number of positions, the maps are still typed on the corresponding fibers.",
+      "clause": "inverse-laws",
+      "conclusion": "The equivalence supplies both inverse identities, and its map equations specify chronological deletion and reinsertion on underlying data.",
+      "definitions": "The source is the canonical arrangement fiber at the full capacity plus the residual count, and the codomain is the dependent sum of the recorded data.",
+      "dependencies": "The frozen target uses Lean Equiv and the two specified word maps. The fixed source packages the two inverse laws in wordShift.",
+      "hypotheses": "Positive capacity and legal placements ensure the occupied ranks in the first block occur as the forced initial prefix.",
+      "nonvacuity": "At zero tail and residual count zero, both sides contain their canonical full-urn or empty-payload element. The universal assertion includes actual placements.",
+      "quantifiers": "For each positive capacity and every natural tail length and residual count there exists an equivalence. Its two map equations hold for every element of their respective types.",
+      "scope_and_credit": "The direct bijection is the content of Popov’s Problem Nine dot One. The first-urn strategy and inverse-law formalization are credited to Trureturing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict inequality excludes the first full-urn column. At that column the residual count is zero and all tail placements may remain in the first urn.",
+      "clause": "empty-source",
+      "conclusion": "The source fiber is empty. In the corresponding sum, subtracting capacity gives a strictly negative residual column.",
+      "definitions": "The source fiber is a legal rank word of length capacity plus tail length with the specified number of occupied ranks.",
+      "dependencies": "The empty fiber uses IsEmpty. The signed array zero extension handles every corresponding right-hand summand.",
+      "hypotheses": "There are at least as many placements as compartments in the first urn, and all its compartments must be used by the end of the forced prefix.",
+      "nonvacuity": "Original column zero lies below every positive capacity, so the empty boundary applies even when the tail is empty.",
+      "quantifiers": "For each positive capacity and each natural tail length, the claim covers every natural occupied count strictly below capacity.",
+      "scope_and_credit": "The boundary follows from the first-use urn constraints and Popov’s negative-column convention, and the fixed Trureturing proof supplies the empty fiber.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For tail length zero the sum has one term. Below capacity every summand is zero, and at the capacity column the residual count is zero.",
+      "clause": "shift-by-counting",
+      "conclusion": "The equality compares the original array entry with the sum over all selection sizes from zero through the tail length.",
+      "definitions": "For each selection size, a binomial coefficient counts selected positions, a power of capacity counts the complement choices, and the signed array counts residual arrangements.",
+      "dependencies": "Theorem Seven dot Thirteen identifies arrangement cardinalities with the array. The fixed proof takes cardinalities of firstUrnEquiv, groups selections by size and extends to signed columns.",
+      "hypotheses": "The positive capacity is common to the source, the recorded first-urn choices and the residual urn model.",
+      "nonvacuity": "The full-urn column at tail length zero has count one on both sides. The case of capacity one includes the classical shift.",
+      "quantifiers": "The shift identity holds for every positive natural capacity and for all natural tail lengths and original occupied columns.",
+      "scope_and_credit": "Popov proved Theorem Seven dot Three by induction and posed the direct counting proof in Problem Nine dot One. Trureturing derived the equation from the exhibited equivalence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "09ff699ae5c0033653d5f0ea287c28151842ebea34d9456b133895cd132f9f9b",
+  "repository": "lean4human/L4H-20261210-074453-15C6-popov-direct-urn-shift-identity",
+  "reviewer_operation": "site-review-zfum_3ZQRqxyv_mrQWSrohzo3O8-SG9sl_MRviropi4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Popov’s original question asks for a direct bijection in the full urn model. The frozen manuscript and target account for the placement rules, the initial row and recurrence, negative columns, the explicit chronological maps in both directions, their inverse properties, the empty boundary and the resulting shift identity for all sizes. The fixed Trureturing proof identifies canonical words with urn orbits and derives the sum by taking cardinalities of the first-urn equivalence. The distinct open prompts elsewhere in the paper have their own source locations.",
+  "source_digest": "2624dd3795cbe7990a865145f1fab9903a1cdaff30f52145512521360e944934",
+  "target_id": "proposition"
+}
