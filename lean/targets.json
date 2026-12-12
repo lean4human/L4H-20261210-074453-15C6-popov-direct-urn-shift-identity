@@ -24,6 +24,30 @@
           "value": "第一个盒子被填满，因而列指标恰好减少一个盒子的容量。其后进入该盒的每颗弹珠都可独立选择其中的格子。"
         }
       },
+      "review": {
+        "boundary_cases": "A forced full prefix makes the source empty below capacity. At capacity the residual count is zero. The integer wrapper gives zero in negative columns, and zero tail yields a unique full-prefix placement.",
+        "correspondence": {
+          "conclusion": "The positive-capacity source fibers admit chronological split and assembly as inverse maps above and at capacity. The below-capacity fibers are empty, and the signed counting equation holds at every nonnegative original column.",
+          "correspondence": "Canonical ranks encode legal placements modulo renaming. The selected tail positions, the first-urn colors on their complement, and the chronological residual word are precisely the three components of the payload.",
+          "definitions": "Definition Seven dot One fixes the second-kind array. Theorem Seven dot Thirteen and the first-use convention of Theorem Five dot One identify its entries with canonical legal arrangements.",
+          "hypotheses": "A strictly positive integer capacity is fixed for each placement, and the nonnegative tail length and occupied column are unrestricted.",
+          "reviewer": "site-review-zfum_3ZQRqxyv_mrQWSrohzo3O8-SG9sl_MRviropi4",
+          "scope": "The first full urn realizes a direct bijection for the full question. Popov proposes avoiding a distinguished urn as a way to understand the right-hand side, and his wording leaves the choice of the distinguished urn to the construction.",
+          "source_statement": "Problem Nine dot One in Popov’s Section Nine, subsection Three, asks for a direct bijective proof of the already established shift identity in the general urn model."
+        },
+        "dependencies": "The frozen target defines its own ranks, maps and recurrence using Mathlib. The fixed proof uses urn normalization, both inverse laws, cardinality of complementary colorings and grouping by selection size.",
+        "domains": "Capacity, length and occupied counts are natural numbers, with capacity positive. The residual column is an integer in the shift formula. The residual word length is the number of selected positions.",
+        "evidence": {
+          "audit_sha256": "1fe828dc5666e215973598e977604e773fb614cd9e016f5893b36125e7bb89b7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "09ff699ae5c0033653d5f0ea287c28151842ebea34d9456b133895cd132f9f9b"
+        },
+        "nonvacuity": "Successive fresh ranks are legal and make every forced prefix realizable. A zero tail gives a nonempty source at capacity, and choosing extra placements in the first urn exhibits placements with longer tails.",
+        "preparer": "site-publication-3bfbc325b4d7b2c6bbe3afb9c8e1a6fa7833ced8",
+        "reviewer": "site-review-zfum_3ZQRqxyv_mrQWSrohzo3O8-SG9sl_MRviropi4",
+        "source_sha256": "2624dd3795cbe7990a865145f1fab9903a1cdaff30f52145512521360e944934",
+        "target_digest": "74ddcc4455924c9b0a9d1544e0410f4da4c3d95137b72776bc10fdf201087960"
+      },
       "source": {
         "authors": [
           "Vencislav Popov"
@@ -34,7 +58,7 @@
         "revision": "3bfbc325b4d7b2c6bbe3afb9c8e1a6fa7833ced8",
         "sha256": "2624dd3795cbe7990a865145f1fab9903a1cdaff30f52145512521360e944934"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "74ddcc4455924c9b0a9d1544e0410f4da4c3d95137b72776bc10fdf201087960"
     }
   }

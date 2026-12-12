@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $m$ be a positive integer and let $n,k,t$ be nonnegative integers. Place labeled marbles in label order. Each urn has $m$ compartments. A used compartment may receive another marble only when every compartment in its urn is occupied. A new urn may be opened only when every urn already in use is full. Identify arrangements under permutations of urns and independent permutations of compartments within each urn. The column $k$ counts the occupied compartments. Number the urns and the compartments within each urn by first use, with the first marble distinguishing the first urn.",
+      "id": "legal-placements",
+      "lean_fragment": "def popovShiftUsed {t : ℕ} {α : Type} [DecidableEq α] (x : Fin t → α) : Finset α :=\n  Finset.univ.image x\n\ndef popovShiftThreshold (m p : ℕ) : ℕ := m * (p / m)\n\ndef popovShiftMove (m p a : ℕ) : Prop := a = p ∨ a < popovShiftThreshold m p\n\n/-- The next rank is fresh or belongs to a full urn in the preceding prefix. -/\ndef popovShiftLegal (m : ℕ) : {t : ℕ} → (Fin t → ℕ) → Prop\n  | 0, _ => True\n  | t + 1, x =>\n      let prev : Fin t → ℕ := fun i => x (Fin.castSucc i)\n      popovShiftLegal m prev ∧\n        popovShiftMove m (popovShiftUsed prev).card (x (Fin.last t))\n\nabbrev PopovShiftWord (m t : ℕ) := {x : Fin t → ℕ // popovShiftLegal m x}\n\nabbrev PopovShiftWordFiber (m t k : ℕ) :=\n  {w : PopovShiftWord m t // (popovShiftUsed w.val).card = k}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $k\\ge 0$, let $S_m(0,k)=\\delta_{0,k}$. Set $S_m(t,k)=0$ for $k<0$. For $t,k\\ge 0$ the recurrence is\n$$\nS_m(t+1,k)=m\\left\\lfloor k/m\\right\\rfloor S_m(t,k)+S_m(t,k-1).\n$$",
+      "id": "initial-row-and-recurrence",
+      "lean_fragment": "def popovShiftStirling (m : ℕ) : ℕ → ℕ → ℕ\n  | 0, k => if k = 0 then 1 else 0\n  | _ + 1, 0 => 0\n  | t + 1, k + 1 => popovShiftThreshold m (k + 1) * popovShiftStirling m t (k + 1) +\n      popovShiftStirling m t k\n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $S_m(t,k)=0$ for $k<0$. For $t,k\\ge 0$ the recurrence is",
+      "id": "negative-columns",
+      "lean_fragment": "def popovShiftS (m t : ℕ) (k : ℤ) : ℕ :=\n  if k < 0 then 0 else popovShiftStirling m t k.toNat",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On deletion, record the set $J$ of tail positions that avoid that urn, the first-urn compartment of each complementary tail position, and the residual arrangement on $J$ in its original order with exactly $r$ occupied compartments.",
+      "id": "chronological-deletion",
+      "lean_fragment": "def popovShiftSelectedOrder {n : ℕ} (J : Finset (Fin n)) : Fin J.card ≃o J :=\n  J.orderIsoOfFin rfl\n\nabbrev PopovShiftColors (m n : ℕ) (J : Finset (Fin n)) := {i : Fin n // i ∉ J} → Fin m\n\nabbrev PopovShiftTailData (m n : ℕ) :=\n  Σ J : Finset (Fin n), PopovShiftColors m n J × (Fin J.card → ℕ)\n\nabbrev PopovShiftPayload (m n r : ℕ) :=\n  Σ J : Finset (Fin n), PopovShiftColors m n J × PopovShiftWordFiber m J.card r\n\ndef popovShiftPayloadData {m n r : ℕ} (d : PopovShiftPayload m n r) : PopovShiftTailData m n :=\n  ⟨d.1, d.2.1, d.2.2.val.val⟩\n\ndef popovShiftSplit {m n : ℕ} (x : Fin (m + n) → ℕ) : PopovShiftTailData m n :=\n  let J := Finset.univ.filter (fun i : Fin n => m ≤ x (Fin.natAdd m i))\n  ⟨J, (fun i => ⟨x (Fin.natAdd m i.val), by simpa [J] using i.property⟩),\n    (fun j => x (Fin.natAdd m ((popovShiftSelectedOrder J) j).val) - m)⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On reinsertion, restore the first $m$ placements and interleave the residual and recorded first-urn placements in their original positions.",
+      "id": "chronological-reinsertion",
+      "lean_fragment": "def popovShiftAssemble {m n : ℕ} (d : PopovShiftTailData m n) : Fin (m + n) → ℕ :=\n  Fin.addCases (fun i : Fin m => i.val) (fun i : Fin n =>\n    if hi : i ∈ d.1 then m + d.2.2 ((popovShiftSelectedOrder d.1).symm ⟨i, hi⟩)\n    else (d.2.1 ⟨i, hi⟩).val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $k=m+r$ with $r\\ge 0$, exhibit chronological deletion and reinsertion as inverse maps. The first $m$ placements fill the first urn.",
+      "id": "inverse-laws",
+      "lean_fragment": "  ∀ (m n : ℕ), 0 < m →\n    (∀ r : ℕ, ∃ e : PopovShiftWordFiber m (m + n) (m + r) ≃ PopovShiftPayload m n r,\n      (∀ w, popovShiftPayloadData (e w) = popovShiftSplit w.val.val) ∧\n      (∀ d, (e.symm d).val.val = popovShiftAssemble (popovShiftPayloadData d)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $k<m$, account for the empty set of source arrangements and the negative residual column.",
+      "id": "empty-source",
+      "lean_fragment": "    (∀ k : ℕ, k < m → IsEmpty (PopovShiftWordFiber m (m + n) k))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the $m$-compartment urn model, give a direct bijective proof of the following shift identity for the second-kind $m$-Stirling numbers $S_m(t,k)$.\n\n$$\nS_m(n+m,k)=\\sum_{j=0}^{n}\\binom{n}{j}m^{n-j}S_m(j,k-m).\n$$\n\nFor $k=m+r$ with $r\\ge 0$, exhibit chronological deletion and reinsertion as inverse maps. The first $m$ placements fill the first urn. On deletion, record the set $J$ of tail positions that avoid that urn, the first-urn compartment of each complementary tail position, and the residual arrangement on $J$ in its original order with exactly $r$ occupied compartments. On reinsertion, restore the first $m$ placements and interleave the residual and recorded first-urn placements in their original positions. Count these data by the size of $J$ to obtain the shift identity.",
+      "id": "shift-by-counting",
+      "lean_fragment": "    (∀ k : ℕ, popovShiftS m (n + m) k =\n      ∑ j ∈ Finset.range (n + 1), n.choose j * m ^ (n - j) * popovShiftS m j ((k : ℤ) - m))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3bfbc325b4d7b2c6bbe3afb9c8e1a6fa7833ced8",
+  "reading": {
+    "en": {
+      "contribution": "Chronological deletion records the positions outside the first urn, the compartment choices at the other tail positions, and the remaining arrangement in order. Reinsertion recovers the original placement, and counting by the number of selected positions gives the shift identity.",
+      "credit": "Vencislav Popov proved the numerical identity by induction and posed the direct bijection question. Trureturing supplied the chronological first-urn construction, its inverse and the cardinality argument.",
+      "motivation": "The numerical shift calls for an explanation inside the urn model. Later marbles in the first urn can independently choose any compartment, which accounts for the power of the capacity.",
+      "statement": "In the $m$-compartment urn model, give a direct bijective proof of the following shift identity for the second-kind $m$-Stirling numbers $S_m(t,k)$.\n\n$$\nS_m(n+m,k)=\\sum_{j=0}^{n}\\binom{n}{j}m^{n-j}S_m(j,k-m).\n$$\n\nFor $k=m+r$ with $r\\ge 0$, exhibit chronological deletion and reinsertion as inverse maps. The first $m$ placements fill the first urn. On deletion, record the set $J$ of tail positions that avoid that urn, the first-urn compartment of each complementary tail position, and the residual arrangement on $J$ in its original order with exactly $r$ occupied compartments. On reinsertion, restore the first $m$ placements and interleave the residual and recorded first-urn placements in their original positions. Count these data by the size of $J$ to obtain the shift identity. For $k<m$, account for the empty set of source arrangements and the negative residual column.",
+      "title": "Popov’s Problem 9.1 on a direct urn bijection for the m-Stirling shift identity"
+    },
+    "zh": {
+      "contribution": "按原顺序删除首盒时，记录避开首盒的位置、其余尾部位置的格子及剩余摆放。按原位置重插恢复全部摆放，再按所选位置的数量分类计数，得到移位恒等式。",
+      "credit": "Vencislav Popov 用归纳法证明了数值恒等式，并提出直接双射问题。Trureturing 给出了按序删除和重插首盒的互逆构造，以及由此得到恒等式的计数论证。",
+      "motivation": "移位恒等式可以直接用盒中的摆放解释。首盒填满后，落入其中的每颗弹珠都可独立选择格子，因此计数出现盒容量的幂。",
+      "statement": "在每盒有 $m$ 个格子的模型中，给出第二类 $m$-Stirling 数 $S_m(t,k)$ 的下列移位恒等式的直接双射证明。\n\n$$\nS_m(n+m,k)=\\sum_{j=0}^{n}\\binom{n}{j}m^{n-j}S_m(j,k-m).\n$$\n\n当 $k=m+r$ 且 $r\\ge 0$ 时，构造互为逆映射的按序删除与重插。最先放入的 $m$ 颗弹珠填满第一个盒子。删除第一盒时，记录余下位置中避开该盒的集合 $J$、其余各位置在第一盒中的格子，以及按原顺序在 $J$ 上形成的、恰占用 $r$ 个格子的剩余摆放。重插时，恢复最先放入的 $m$ 颗弹珠，并把剩余摆放与记录在第一盒中的摆放按原位置交错插回。按 $J$ 的大小分类计数，得到移位恒等式。当 $k<m$ 时，说明源摆放集合为何为空，以及剩余列指标为负时如何处理。",
+      "title": "Popov 第 9.1 问（第二类 m-Stirling 数移位恒等式的直接双射）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-074453-15C6-popov-direct-urn-shift-identity",
+  "review_scope": {
+    "boundary_cases": "A forced full prefix makes the source empty below capacity. At capacity the residual count is zero. The integer wrapper gives zero in negative columns, and zero tail yields a unique full-prefix placement.",
+    "correspondence": {
+      "conclusion": "The positive-capacity source fibers admit chronological split and assembly as inverse maps above and at capacity. The below-capacity fibers are empty, and the signed counting equation holds at every nonnegative original column.",
+      "correspondence": "Canonical ranks encode legal placements modulo renaming. The selected tail positions, the first-urn colors on their complement, and the chronological residual word are precisely the three components of the payload.",
+      "definitions": "Definition Seven dot One fixes the second-kind array. Theorem Seven dot Thirteen and the first-use convention of Theorem Five dot One identify its entries with canonical legal arrangements.",
+      "hypotheses": "A strictly positive integer capacity is fixed for each placement, and the nonnegative tail length and occupied column are unrestricted.",
+      "reviewer": "site-review-zfum_3ZQRqxyv_mrQWSrohzo3O8-SG9sl_MRviropi4",
+      "scope": "The first full urn realizes a direct bijection for the full question. Popov proposes avoiding a distinguished urn as a way to understand the right-hand side, and his wording leaves the choice of the distinguished urn to the construction.",
+      "source_statement": "Problem Nine dot One in Popov’s Section Nine, subsection Three, asks for a direct bijective proof of the already established shift identity in the general urn model."
+    },
+    "dependencies": "The frozen target defines its own ranks, maps and recurrence using Mathlib. The fixed proof uses urn normalization, both inverse laws, cardinality of complementary colorings and grouping by selection size.",
+    "domains": "Capacity, length and occupied counts are natural numbers, with capacity positive. The residual column is an integer in the shift formula. The residual word length is the number of selected positions.",
+    "nonvacuity": "Successive fresh ranks are legal and make every forced prefix realizable. A zero tail gives a nonempty source at capacity, and choosing extra placements in the first urn exhibits placements with longer tails.",
+    "preparer": "site-publication-3bfbc325b4d7b2c6bbe3afb9c8e1a6fa7833ced8",
+    "reviewer": "site-review-zfum_3ZQRqxyv_mrQWSrohzo3O8-SG9sl_MRviropi4",
+    "source_sha256": "2624dd3795cbe7990a865145f1fab9903a1cdaff30f52145512521360e944934",
+    "target_digest": "74ddcc4455924c9b0a9d1544e0410f4da4c3d95137b72776bc10fdf201087960"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Vencislav Popov"
+    ],
+    "locator": "Problem Nine dot One in Section Nine, subsection Three, printed page twenty-nine of arXiv:2608.12011v1. The preceding numerical theorem is on printed page twenty-two and the general urn model is on printed page twenty-six.",
+    "path": "README.md",
+    "prior_credit": "Vencislav Popov proved the numerical shift identity by induction before posing the direct urn bijection problem. Trureturing supplied chronological deletion and reinsertion on the urn arrangements and obtained the identity by counting.",
+    "revision": "3bfbc325b4d7b2c6bbe3afb9c8e1a6fa7833ced8",
+    "sha256": "2624dd3795cbe7990a865145f1fab9903a1cdaff30f52145512521360e944934"
+  },
+  "source_digest": "2624dd3795cbe7990a865145f1fab9903a1cdaff30f52145512521360e944934",
+  "sources": {
+    "README.md": {
+      "sha256": "2624dd3795cbe7990a865145f1fab9903a1cdaff30f52145512521360e944934"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/- The first-use word model and the two maps are adapted from TrureTuring,\n   PopovUrnNormalization.lean and PopovDirectUrnShift.lean, at\n   1161e97e2525bf5f234321685d4420c8c52f30a4. -/\n\ndef popovShiftUsed {t : ℕ} {α : Type} [DecidableEq α] (x : Fin t → α) : Finset α :=\n  Finset.univ.image x\n\ndef popovShiftThreshold (m p : ℕ) : ℕ := m * (p / m)\n\ndef popovShiftMove (m p a : ℕ) : Prop := a = p ∨ a < popovShiftThreshold m p\n\n/-- The next rank is fresh or belongs to a full urn in the preceding prefix. -/\ndef popovShiftLegal (m : ℕ) : {t : ℕ} → (Fin t → ℕ) → Prop\n  | 0, _ => True\n  | t + 1, x =>\n      let prev : Fin t → ℕ := fun i => x (Fin.castSucc i)\n      popovShiftLegal m prev ∧\n        popovShiftMove m (popovShiftUsed prev).card (x (Fin.last t))\n\nabbrev PopovShiftWord (m t : ℕ) := {x : Fin t → ℕ // popovShiftLegal m x}\n\nabbrev PopovShiftWordFiber (m t k : ℕ) :=\n  {w : PopovShiftWord m t // (popovShiftUsed w.val).card = k}\n\ndef popovShiftSelectedOrder {n : ℕ} (J : Finset (Fin n)) : Fin J.card ≃o J :=\n  J.orderIsoOfFin rfl\n\nabbrev PopovShiftColors (m n : ℕ) (J : Finset (Fin n)) := {i : Fin n // i ∉ J} → Fin m\n\nabbrev PopovShiftTailData (m n : ℕ) :=\n  Σ J : Finset (Fin n), PopovShiftColors m n J × (Fin J.card → ℕ)\n\nabbrev PopovShiftPayload (m n r : ℕ) :=\n  Σ J : Finset (Fin n), PopovShiftColors m n J × PopovShiftWordFiber m J.card r\n\ndef popovShiftPayloadData {m n r : ℕ} (d : PopovShiftPayload m n r) : PopovShiftTailData m n :=\n  ⟨d.1, d.2.1, d.2.2.val.val⟩\n\ndef popovShiftSplit {m n : ℕ} (x : Fin (m + n) → ℕ) : PopovShiftTailData m n :=\n  let J := Finset.univ.filter (fun i : Fin n => m ≤ x (Fin.natAdd m i))\n  ⟨J, (fun i => ⟨x (Fin.natAdd m i.val), by simpa [J] using i.property⟩),\n    (fun j => x (Fin.natAdd m ((popovShiftSelectedOrder J) j).val) - m)⟩\n\ndef popovShiftAssemble {m n : ℕ} (d : PopovShiftTailData m n) : Fin (m + n) → ℕ :=\n  Fin.addCases (fun i : Fin m => i.val) (fun i : Fin n =>\n    if hi : i ∈ d.1 then m + d.2.2 ((popovShiftSelectedOrder d.1).symm ⟨i, hi⟩)\n    else (d.2.1 ⟨i, hi⟩).val)\n\ndef popovShiftStirling (m : ℕ) : ℕ → ℕ → ℕ\n  | 0, k => if k = 0 then 1 else 0\n  | _ + 1, 0 => 0\n  | t + 1, k + 1 => popovShiftThreshold m (k + 1) * popovShiftStirling m t (k + 1) +\n      popovShiftStirling m t k\n\ndef popovShiftS (m t : ℕ) (k : ℤ) : ℕ :=\n  if k < 0 then 0 else popovShiftStirling m t k.toNat\n\n/-- Problem 9.1 uses chronological deletion and reinsertion on occupied-count fibers. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (m n : ℕ), 0 < m →\n    (∀ r : ℕ, ∃ e : PopovShiftWordFiber m (m + n) (m + r) ≃ PopovShiftPayload m n r,\n      (∀ w, popovShiftPayloadData (e w) = popovShiftSplit w.val.val) ∧\n      (∀ d, (e.symm d).val.val = popovShiftAssemble (popovShiftPayloadData d))) ∧\n    (∀ k : ℕ, k < m → IsEmpty (PopovShiftWordFiber m (m + n) k)) ∧\n    (∀ k : ℕ, popovShiftS m (n + m) k =\n      ∑ j ∈ Finset.range (n + 1), n.choose j * m ^ (n - j) * popovShiftS m j ((k : ℤ) - m))\n",
+    "state": "preparing",
+    "target_digest": "74ddcc4455924c9b0a9d1544e0410f4da4c3d95137b72776bc10fdf201087960"
+  },
+  "target_id": "proposition"
+}
